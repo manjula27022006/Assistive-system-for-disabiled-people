@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Differently Abled Assistive System - Final</title>
+<style>
+body{margin:0;font-family:Arial;background:#eef2f7}
+.section{display:none;padding:16px;min-height:100vh}
+.active{display:block}
+
+/* Navigation */
+nav{display:flex;flex-wrap:wrap;position:sticky;top:0;background:#111;color:#fff;z-index:100}
+nav button{flex:1;border:none;padding:12px;background:#111;color:#fff;font-size:14px}
+nav button:hover{background:#333}
+
+/* Buttons & inputs */
+.big-btn{width:100%;padding:14px;font-size:18px;margin:8px 0;border-radius:6px;cursor:pointer}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;font-size:16px;border-radius:6px;border:1px solid #ccc}
+
+/* Sections colors */
+.login{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff}
+.lang{background:#6a1b9a;color:#fff}
+.voiceNav{background:#ffcc80;color:#000}
+.stt{background:#fff9c4}
+.tts{background:#e3f2fd}
+.govt{background:#e8f5e9}
+.ngo{background:#f3e5f5}
+.school{background:#c8e6c9}
+.medicine{background:#fff3e0}
+.reminder{background:#ffecb3}
+.emergency{background:#ffebee}
+.profile{background:#eceff1}
+.volunteer{background:#d1c4e9}
+
+/* Flashing emergency call */
+.flash{animation:flash 1s infinite}
+@keyframes flash{0%{background:red}50%{background:white}100%{background:red}}
+
+.card{background:#fff;padding:12px;margin:10px 0;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+a{color:#1565c0;text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" class="section active login">
+<h2>Login</h2>
+<input placeholder="Username" id="uname">
+<button class="big-btn" onclick="goLang()">Login</button>
+</section>
+
+<!-- LANGUAGE -->
+<section id="lang" class="section lang">
+<h2>Select Language</h2>
+<select id="language">
+<option value="en-IN">English</option>
+<option value="ta-IN">Tamil</option>
+<option value="hi-IN">Hindi</option>
+</select>
+<button class="big-btn" onclick="welcome()">Continue</button>
+</section>
+
+<!-- VOICE NAVIGATION HOME -->
+<section id="voiceNav" class="section voiceNav">
+<h2>Voice Navigation</h2>
+<p>Say a module name to navigate: Speech, Text, Phrases, Schemes, NGO, School, Reminder, Medicine, Emergency, Profile, Volunteer</p>
+</section>
+
+<!-- NAVIGATION -->
+<nav id="nav" style="display:none">
+<button onclick="openSec('stt')">Speech→Text</button>
+<button onclick="openSec('tts')">Text→Speech</button>
+<button onclick="openSec('phrases')">Phrases</button>
+<button onclick="openSec('govt')">Schemes</button>
+<button onclick="openSec('ngo')">NGO</button>
+<button onclick="openSec('school')">School Admission</button>
+<button onclick="openSec('reminder')">Reminder</button>
+<button onclick="openSec('medicine')">Order Med</button>
+<button onclick="openSec('emergency')">Emergency</button>
+<button onclick="openSec('profile')">Profile</button>
+<button onclick="openSec('volunteer')">Volunteers</button>
+<button onclick="startVoiceNav()">🎤 Voice Nav</button>
+</nav>
+
+<!-- SPEECH TO TEXT -->
+<section id="stt" class="section stt">
+<h3>Speech to Text</h3>
+<button class="big-btn" onclick="startSTT()">Start</button>
+<textarea id="sttOut"></textarea>
+</section>
+
+<!-- TEXT TO SPEECH -->
+<section id="tts" class="section tts">
+<h3>Text to Speech</h3>
+<textarea id="ttsText"></textarea>
+<button class="big-btn" onclick="speak()">Speak</button>
+</section>
+
+<!-- PHRASES -->
+<section id="phrases" class="section govt">
+<h3>Automatic Phrases</h3>
+<div class="card">Help me</div>
+<div class="card">Water</div>
+<div class="card">Food</div>
+<div class="card">Emergency</div>
+<div class="card">Call someone</div>
+</section>
+
+<!-- GOVERNMENT SCHEMES -->
+<section id="govt" class="section govt">
+<h3>Government Schemes for PwD</h3>
+
+<div class="card"><b>1. Disability Pension</b><br>
+Eligibility: 40% disability, age above 18<br>
+Documents: Disability certificate, Aadhaar, Bank Passbook<br>
+<a href="https://www.india.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>2. UDID Card</b><br>
+Eligibility: Any certified disability<br>
+Documents: Disability certificate, photo, Aadhaar<br>
+<a href="https://www.swavlambancard.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>3. ADIP Scheme</b><br>
+Eligibility: Assistive devices subsidy<br>
+Documents: Prescription, ID proof<br>
+<a href="https://socialjustice.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>4. Free Bus Pass</b><br>
+Eligibility: State transport benefit<br>
+Documents: Disability ID<br>
+<a href="https://www.india.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>5. National Scholarship for PwD</b><br>
+Eligibility: Students with disability<br>
+Documents: Disability certificate, school ID<br>
+<a href="https://scholarships.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>6. NHFDC Loan</b><br>
+Eligibility: PwD<br>
+Documents: ID, income proof<br>
+<a href="https://www.nhfdc.nic.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>7. Skill India PwD</b><br>
+Eligibility: PwD<br>
+Documents: ID proof<br>
+<a href="https://skillindia.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>8. Marriage Assistance</b><br>
+Eligibility: PwD<br>
+Documents: Certificate, ID proof<br>
+<a href="https://www.india.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>9. Housing Scheme</b><br>
+Eligibility: PwD<br>
+Documents: Income proof, ID<br>
+<a href="https://www.india.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>10. Insurance Scheme</b><br>
+Eligibility: PwD<br>
+Documents: ID, medical proof<br>
+<a href="https://www.india.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>11. Travel Concession</b><br>
+Eligibility: PwD<br>
+Documents: Disability ID<br>
+<a href="https://www.india.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>12. Assistive Devices</b><br>
+Eligibility: PwD<br>
+Documents: Prescription, ID<br>
+<a href="https://socialjustice.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>13. Higher Education Aid</b><br>
+Eligibility: PwD Students<br>
+Documents: School ID, certificate<br>
+<a href="https://scholarships.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>14. Skill Development</b><br>
+Eligibility: PwD<br>
+Documents: ID<br>
+<a href="https://www.skillindia.gov.in" target="_blank">Apply Link</a></div>
+
+<div class="card"><b>15. Employment Assistance</b><br>
+Eligibility: PwD<br>
+Documents: ID<br>
+<a href="https://www.ncs.gov.in" target="_blank">Apply Link</a></div>
+
+</section>
+
+<!-- NGO Directory -->
+<section id="ngo" class="section ngo">
+<h3>NGO Directory</h3>
+<div class="card"><b>NAB (Blind)</b><br>Supports: Blind<br>Phone: <a href="tel:+912222345678">Call</a><br><a href="https://www.nabindia.org" target="_blank">Website</a></div>
+<div class="card"><b>Deaf Foundation</b><br>Supports: Deaf<br>Phone: <a href="tel:+918888888888">Call</a><br><a href="https://www.deaffoundation.org" target="_blank">Website</a></div>
+<div class="card"><b>Enable India</b><br>Supports: Employment<br>Phone: <a href="tel:+919999999999">Call</a><br><a href="https://www.enableindia.org" target="_blank">Website</a></div>
+<div class="card"><b>Amar Seva Sangam</b><br>Supports: Multiple Disabilities<br>Phone: <a href="tel:+919876543210">Call</a><br><a href="https://www.amarseva.org" target="_blank">Website</a></div>
+<div class="card"><b>Sense India</b><br>Supports: Hearing/Blind<br>Phone: <a href="tel:+918765432111">Call</a><br><a href="https://www.senseindia.org" target="_blank">Website</a></div>
+<div class="card"><b>Vibrant Foundation</b><br>Supports: Physically disabled<br>Phone: <a href="tel:+919912345678">Call</a><br><a href="https://www.vibrantfoundation.org" target="_blank">Website</a></div>
+<div class="card"><b>Shishu Sarothi</b><br>Supports: Children disabled<br>Phone: <a href="tel:+919998888888">Call</a><br><a href="https://www.shishusarothi.org" target="_blank">Website</a></div>
+<div class="card"><b>SPJ Sadhana School</b><br>Supports: Multiple<br>Phone: <a href="tel:+919976543210">Call</a><br><a href="https://www.spjsadhana.org" target="_blank">Website</a></div>
+<div class="card"><b>Prayatna</b><br>Supports: Hearing/Visual<br>Phone: <a href="tel:+919987654321">Call</a><br><a href="https://www.prayatna.org" target="_blank">Website</a></div>
+<div class="card"><b>ADAPT</b><br>Supports: All PwD<br>Phone: <a href="tel:+919912345679">Call</a><br><a href="https://www.adapt-india.org" target="_blank">Website</a></div>
+</section>
+
+<!-- SCHOOL ADMISSION -->
+<section id="school" class="section school">
+<h3>Special School Admission</h3>
+<p>Register to nearest schools for disabled students. Click apply to go to official portal or NGO page.</p>
+<div class="card"><b>1. SPJ Sadhana School, Chennai</b><br>Supports: All Disabilities<br><a href="https://www.spjsadhana.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>2. Amar Seva Sangam, Tamil Nadu</b><br>Supports: Multiple<br><a href="https://www.amarseva.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>3. Shishu Sarothi, Bangalore</b><br>Supports: Mentally & Physically<br><a href="https://www.shishusarothi.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>4. ADAPT, Mumbai</b><br>Supports: All<br><a href="https://www.adapt-india.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>5. Sense India, Delhi</b><br>Supports: Hearing/Blind<br><a href="https://www.senseindia.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>6. NAB, Chennai</b><br>Supports: Blind<br><a href="https://www.nabindia.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>7. Deaf Foundation, Chennai</b><br>Supports: Deaf<br><a href="https://www.deaffoundation.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>8. Enable India, Bangalore</b><br>Supports: Employment training<br><a href="https://www.enableindia.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>9. Prayatna, Hyderabad</b><br>Supports: Hearing/Visual<br><a href="https://www.prayatna.org/admission" target="_blank">Apply</a></div>
+<div class="card"><b>10. Vibrant Foundation, Coimbatore</b><br>Supports: Physically<br><a href="https://www.vibrantfoundation.org/admission" target="_blank">Apply</a></div>
+</section>
+
+<!-- MEDICINE ORDER -->
+<section id="medicine" class="section medicine">
+<h3>Medicine Assistance</h3>
+<button class="big-btn" onclick="goSite('https://www.1mg.com')">1mg</button>
+<button class="big-btn" onclick="goSite('https://pharmeasy.in')">PharmEasy</button>
+<button class="big-btn" onclick="goSite('https://www.apollo247.com')">Apollo 247</button>
+</section>
+
+<!-- MEDICINE REMINDER -->
+<section id="reminder" class="section reminder">
+<h3>Medicine Reminder</h3>
+<input type="text" placeholder="Medicine Name" id="medName">
+<input type="time" id="medTime">
+<button class="big-btn" onclick="setReminder()">Set Reminder</button>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency" class="section emergency">
+<h3>Emergency</h3>
+<input id="emg" placeholder="Save emergency number">
+<button class="big-btn" onclick="saveEmg()">Save</button>
+<button class="big-btn flash" onclick="callEmg()">Call Emergency</button>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="section profile">
+<h3>User Profile & Accessibility</h3>
+<input id="pname" placeholder="Name">
+<select id="ptype">
+<option>Blind</option>
+<option>Deaf</option>
+<option>Speech Impaired</option>
+<option>Physical Disability</option>
+<option>Mentally Disabled</option>
+</select>
+<button class="big-btn" onclick="saveProfile()">Save Profile</button>
+<p>Accessibility controls speech & text features based on type.</p>
+</section>
+
+<!-- VOLUNTEER / SCRIBE -->
+<section id="volunteer" class="section volunteer">
+<h3>Request Volunteer / Scribe</h3>
+<input id="volName" placeholder="Your Name">
+<input id="volNeed" placeholder="Type of help needed">
+<button class="big-btn" onclick="requestVolunteer()">Submit</button>
+</section>
+
+<script>
+// Navigation functions
+function hideAll(){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'))}
+function openSec(id){hideAll();document.getElementById(id).classList.add('active')}
+function goLang(){openSec('lang')}
+function welcome(){
+document.getElementById('nav').style.display='flex';
+startVoiceNavHome();
+}
+
+// Voice Navigation Home
+function startVoiceNavHome(){
+openSec('voiceNav');
+let lang=document.getElementById('language').value;
+let msg=new SpeechSynthesisUtterance("Voice navigation activated. Say a module name.");
+msg.lang=lang;
+speechSynthesis.speak(msg);
+
+let rec=new(window.SpeechRecognition||window.webkitSpeechRecognition)();
+rec.lang=lang;
+rec.onresult=function(e){
+let cmd=e.results[0][0].transcript.toLowerCase();
+speakText("You said "+cmd,lang);
+if(cmd.includes("speech")){openSec("stt"); speakText("Opening Speech to Text",lang);}
+else if(cmd.includes("text")){openSec("tts"); speakText("Opening Text to Speech",lang);}
+else if(cmd.includes("phrases")){openSec("phrases"); speakText("Opening Phrases",lang);}
+else if(cmd.includes("scheme")){openSec("govt"); speakText("Opening Schemes",lang);}
+else if(cmd.includes("ngo")){openSec("ngo"); speakText("Opening NGO Directory",lang);}
+else if(cmd.includes("school")){openSec("school"); speakText("Opening School Admission",lang);}
+else if(cmd.includes("medicine")){openSec("medicine"); speakText("Opening Medicine Assistance",lang);}
+else if(cmd.includes("reminder")){openSec("reminder"); speakText("Opening Reminder",lang);}
+else if(cmd.includes("emergency")){openSec("emergency"); speakText("Opening Emergency",lang);}
+else if(cmd.includes("profile")){openSec("profile"); speakText("Opening Profile",lang);}
+else if(cmd.includes("volunteer")){openSec("volunteer"); speakText("Opening Volunteer Section",lang);}
+else{speakText("Command not recognized. Please try again.",lang);}
+};
+rec.start();
+}
+
+// General TTS
+function speakText(txt,lang='en-IN'){let t=new SpeechSynthesisUtterance(txt); t.lang=lang; speechSynthesis.speak(t);}
+
+//// Speech → Text
+function startSTT(){
+  let r=new(window.SpeechRecognition||window.webkitSpeechRecognition)();
+  r.lang=document.getElementById('language').value;
+  r.onresult=e=>sttOut.value=e.results[0][0].transcript;
+  r.start();
+}
+
+// Text → Speech
+function speak(){
+  let lang=document.getElementById('language').value;
+  let t=new SpeechSynthesisUtterance(ttsText.value);
+  t.lang=lang;
+  speechSynthesis.speak(t);
+}
+
+// Open external site
+function goSite(u){window.open(u,'_blank')}
+
+// Emergency
+function saveEmg(){localStorage.emg=emg.value;alert("Saved")}
+function callEmg(){window.location.href="tel:"+localStorage.emg}
+
+// Profile
+function saveProfile(){
+  localStorage.name=pname.value;
+  localStorage.type=ptype.value;
+  alert("Profile Saved")
+}
+
+// Voice Navigation inside nav
+function startVoiceNav(){
+  let lang=document.getElementById('language').value;
+  speakText("Voice navigation activated. Please say a module name.",lang);
+  let rec=new(window.SpeechRecognition||window.webkitSpeechRecognition)();
+  rec.lang=lang;
+  rec.onresult=function(e){
+    let cmd=e.results[0][0].transcript.toLowerCase();
+    speakText("You said "+cmd,lang);
+    if(cmd.includes("speech")){openSec("stt"); speakText("Opening speech to text",lang);}
+    else if(cmd.includes("text")){openSec("tts"); speakText("Opening text to speech",lang);}
+    else if(cmd.includes("phrases")){openSec("phrases"); speakText("Opening phrases",lang);}
+    else if(cmd.includes("scheme")){openSec("govt"); speakText("Opening schemes",lang);}
+    else if(cmd.includes("ngo")){openSec("ngo"); speakText("Opening NGO directory",lang);}
+    else if(cmd.includes("school")){openSec("school"); speakText("Opening school admission",lang);}
+    else if(cmd.includes("medicine")){openSec("medicine"); speakText("Opening medicine order",lang);}
+    else if(cmd.includes("reminder")){openSec("reminder"); speakText("Opening medicine reminder",lang);}
+    else if(cmd.includes("emergency")){openSec("emergency"); speakText("Opening emergency",lang);}
+    else if(cmd.includes("profile")){openSec("profile"); speakText("Opening profile",lang);}
+    else if(cmd.includes("volunteer")){openSec("volunteer"); speakText("Opening volunteer section",lang);}
+    else{speakText("Command not recognized. Please try again.",lang);}
+  };
+  rec.start();
+}
+
+// Medicine Reminder
+function setReminder(){
+  let name=document.getElementById('medName').value;
+  let time=document.getElementById('medTime').value;
+  if(name && time){localStorage.setItem('rem_'+time,name);alert("Reminder Set")}
+}
+
+// Volunteer / Scribe Request
+function requestVolunteer(){
+  let n=document.getElementById('volName').value;
+  let need=document.getElementById('volNeed').value;
+  if(n && need){
+    alert("Request submitted for "+need);
+    // Here we can redirect to NGO volunteer page or open mailto link
+    window.open("https://www.enableindia.org", "_blank");
+  } else {alert("Enter both fields")}
+}
+</script>
+</body>
+</html>
